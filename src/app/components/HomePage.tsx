@@ -1,96 +1,152 @@
-import { ArrowRight, Zap, Target, TrendingUp, Users, Award, CheckCircle } from 'lucide-react';
+import { ArrowRight, Award, Sparkles, Zap, Shield, Target } from 'lucide-react';
+import { motion } from 'motion/react';
+import { VideoSection } from './VideoSection';
+import { TestimonialsSection } from './TestimonialsSection';
 
 export function HomePage() {
-  const services = [
-    {
-      icon: <Zap className="w-8 h-8" />,
-      title: "Développement Web",
-      description: "Sites web modernes et performants avec les dernières technologies"
-    },
-    {
-      icon: <Target className="w-8 h-8" />,
-      title: "Marketing Digital",
-      description: "Stratégies marketing efficaces pour développer votre présence en ligne"
-    },
-    {
-      icon: <TrendingUp className="w-8 h-8" />,
-      title: "SEO & Analytics",
-      description: "Optimisation pour les moteurs de recherche et analyse de performance"
-    },
-    {
-      icon: <Users className="w-8 h-8" />,
-      title: "Réseaux Sociaux",
-      description: "Gestion professionnelle de vos comptes et campagnes publicitaires"
-    }
-  ];
-
   const stats = [
-    { value: "150+", label: "Projets réalisés" },
-    { value: "98%", label: "Clients satisfaits" },
-    { value: "10+", label: "Années d'expérience" },
-    { value: "24/7", label: "Support disponible" }
+    { value: "10+", label: "technologies maîtrisées" },
+    { value: "100%", label: "solutions personnalisées" },
+    { value: "10+", label: "experts qualifiés" },
+    { value: "24/7", label: "Support technique réactif" }
   ];
 
-  const features = [
-    "Solutions sur mesure adaptées à vos besoins",
-    "Équipe d'experts qualifiés et passionnés",
-    "Respect des délais et du budget",
-    "Support et maintenance continus",
-    "Technologies modernes et performantes",
-    "Approche data-driven et orientée résultats"
+  const whyChooseUs = [
+    {
+      icon: <Sparkles className="w-6 h-6" />,
+      title: "Innovation constante",
+      description: "Technologies de pointe pour des solutions modernes"
+    },
+    {
+      icon: <Zap className="w-6 h-6" />,
+      title: "Résultats mesurables",
+      description: "Approche data-driven orientée performance"
+    },
+    {
+      icon: <Shield className="w-6 h-6" />,
+      title: "Expertise",
+      description: "10+ Professionnels certifiés à votre service"
+    },
+    {
+      icon: <Target className="w-6 h-6" />,
+      title: "Accompagnement sur mesure",
+      description: "Support dédié et solutions personnalisées"
+    }
   ];
 
   return (
     <div id="accueil" className="pt-16">
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-[#1E90FF] via-[#1877F2] to-[#DC3545] text-white overflow-hidden">
-        <div className="absolute inset-0 bg-black/10"></div>
+        <div className="absolute inset-0 bg-black/10" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="inline-block mb-4 px-4 py-2 bg-white/20 rounded-full backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              <motion.div 
+                className="inline-block mb-4 px-4 py-2 bg-white/20 rounded-full backdrop-blur-sm"
+                whileHover={{ scale: 1.05 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
                 <span className="flex items-center gap-2">
                   <Award className="w-4 h-4" />
                   Agence digitale certifiée
                 </span>
-              </div>
-              <h1 className="text-5xl sm:text-6xl font-bold mb-6 leading-tight">
+              </motion.div>
+              <motion.h1 
+                className="text-5xl sm:text-6xl font-bold mb-6 leading-tight"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2, duration: 0.8 }}
+              >
                 Propulsez votre entreprise vers le succès digital
-              </h1>
-              <p className="text-xl mb-8 text-white/90">
+              </motion.h1>
+              <motion.p 
+                className="text-xl mb-8 text-white/90"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4, duration: 0.8 }}
+              >
                 Nous créons des solutions digitales innovantes qui transforment votre vision en réalité et génèrent des résultats mesurables.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <button 
+              </motion.p>
+              <motion.div 
+                className="flex flex-col sm:flex-row gap-4"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6, duration: 0.8 }}
+              >
+                <motion.button 
                   onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
                   className="bg-[#28A745] hover:bg-[#218838] text-white px-8 py-4 rounded-lg transition-all duration-200 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl"
+                  whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(40, 167, 69, 0.4)' }}
+                  whileTap={{ scale: 0.95 }}
                 >
                   Démarrer un projet
                   <ArrowRight className="w-5 h-5" />
-                </button>
-                <button 
+                </motion.button>
+                <motion.button 
                   onClick={() => document.querySelector('#services')?.scrollIntoView({ behavior: 'smooth' })}
                   className="bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white px-8 py-4 rounded-lg transition-all duration-200"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                 >
                   Découvrir nos services
-                </button>
-              </div>
-            </div>
-            <div className="hidden md:block">
+                </motion.button>
+              </motion.div>
+            </motion.div>
+            <motion.div 
+              className="hidden md:block"
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+            >
               <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#FFC107] to-[#28A745] rounded-2xl transform rotate-6 opacity-20"></div>
-                <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20">
+                <motion.div 
+                  className="absolute inset-0 bg-gradient-to-br from-[#FFC107] to-[#28A745] rounded-2xl transform rotate-6 opacity-20"
+                  animate={{
+                    rotate: [6, 8, 6],
+                    scale: [1, 1.05, 1],
+                  }}
+                  transition={{
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                />
+                <motion.div 
+                  className="relative bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20"
+                  whileHover={{
+                    rotateY: 5,
+                    rotateX: 5,
+                    transition: { duration: 0.3 }
+                  }}
+                  style={{ transformStyle: 'preserve-3d' }}
+                >
                   <div className="grid grid-cols-2 gap-4">
                     {stats.map((stat, index) => (
-                      <div key={index} className="text-center p-6 bg-white/10 rounded-xl backdrop-blur-sm">
+                      <motion.div 
+                        key={index} 
+                        className="text-center p-6 bg-white/10 rounded-xl backdrop-blur-sm"
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: 0.8 + index * 0.1, duration: 0.5 }}
+                        whileHover={{ 
+                          scale: 1.1,
+                          rotateZ: 5,
+                          transition: { duration: 0.2 }
+                        }}
+                      >
                         <div className="text-4xl font-bold mb-2">{stat.value}</div>
                         <div className="text-sm text-white/80">{stat.label}</div>
-                      </div>
+                      </motion.div>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
         <div className="absolute bottom-0 left-0 right-0">
@@ -100,101 +156,107 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Services Section */}
+      {/* Video Presentation Section */}
+      <VideoSection />
+
+      {/* Testimonials Section */}
+      {/* <TestimonialsSection /> */}
+
+      {/* Why Choose Us - Compact Section */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-[#333333] mb-4">Nos Services</h2>
+          <motion.div 
+            className="text-center mb-12"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <h2 className="text-4xl font-bold text-[#333333] mb-4">
+              Pourquoi nous faire confiance ?
+            </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Des solutions complètes pour accompagner votre transformation digitale
+              Une expertise reconnue au service de votre réussite digitale
             </p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {services.map((service, index) => (
-              <div 
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            {whyChooseUs.map((item, index) => (
+              <motion.div 
                 key={index}
-                className="group p-8 bg-white rounded-2xl border-2 border-gray-100 hover:border-[#1E90FF] transition-all duration-300 hover:shadow-xl"
+                className="bg-gray-50 p-6 rounded-xl hover:bg-white hover:shadow-lg transition-all duration-300"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1, duration: 0.5 }}
+                whileHover={{ 
+                  y: -5,
+                  transition: { duration: 0.2 }
+                }}
               >
-                <div className="w-16 h-16 bg-gradient-to-br from-[#1E90FF] to-[#1877F2] rounded-xl flex items-center justify-center text-white mb-6 group-hover:scale-110 transition-transform duration-300">
-                  {service.icon}
+                <div className="w-12 h-12 bg-gradient-to-br from-[#1E90FF] to-[#1877F2] rounded-lg flex items-center justify-center text-white mb-4">
+                  {item.icon}
                 </div>
-                <h3 className="text-xl font-bold text-[#333333] mb-3">{service.title}</h3>
-                <p className="text-gray-600">{service.description}</p>
-              </div>
+                <h3 className="text-lg font-bold text-[#333333] mb-2">{item.title}</h3>
+                <p className="text-gray-600 text-sm">{item.description}</p>
+              </motion.div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Why Choose Us Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-4xl font-bold text-[#333333] mb-6">
-                Pourquoi nous choisir ?
-              </h2>
-              <p className="text-xl text-gray-600 mb-8">
-                Notre expertise et notre engagement font la différence pour votre succès digital.
-              </p>
-              <div className="space-y-4">
-                {features.map((feature, index) => (
-                  <div key={index} className="flex items-start gap-3">
-                    <CheckCircle className="w-6 h-6 text-[#28A745] flex-shrink-0 mt-1" />
-                    <span className="text-gray-700">{feature}</span>
-                  </div>
-                ))}
-              </div>
-              <button 
-                onClick={() => document.querySelector('#apropos')?.scrollIntoView({ behavior: 'smooth' })}
-                className="mt-8 bg-[#1E90FF] hover:bg-[#1877F2] text-white px-8 py-4 rounded-lg transition-colors duration-200 flex items-center gap-2"
-              >
-                En savoir plus
-                <ArrowRight className="w-5 h-5" />
-              </button>
-            </div>
-            <div className="grid grid-cols-2 gap-6">
-              <div className="space-y-6">
-                <div className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
-                  <div className="text-3xl font-bold text-[#1E90FF] mb-2">150+</div>
-                  <div className="text-gray-600">Projets réalisés</div>
-                </div>
-                <div className="bg-gradient-to-br from-[#1E90FF] to-[#1877F2] p-6 rounded-xl text-white shadow-md">
-                  <div className="text-3xl font-bold mb-2">98%</div>
-                  <div>Taux de satisfaction</div>
-                </div>
-              </div>
-              <div className="space-y-6 mt-8">
-                <div className="bg-gradient-to-br from-[#28A745] to-[#20833a] p-6 rounded-xl text-white shadow-md">
-                  <div className="text-3xl font-bold mb-2">10+</div>
-                  <div>Années d'expérience</div>
-                </div>
-                <div className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
-                  <div className="text-3xl font-bold text-[#DC3545] mb-2">24/7</div>
-                  <div className="text-gray-600">Support client</div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <motion.div 
+            className="text-center"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <motion.button 
+              onClick={() => document.querySelector('#apropos')?.scrollIntoView({ behavior: 'smooth' })}
+              className="bg-white border-2 border-[#1E90FF] text-[#1E90FF] hover:bg-[#1E90FF] hover:text-white px-8 py-3 rounded-lg transition-all duration-200 inline-flex items-center gap-2"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              Découvrir notre histoire
+              <ArrowRight className="w-5 h-5" />
+            </motion.button>
+          </motion.div>
         </div>
       </section>
 
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-r from-[#1E90FF] to-[#1877F2] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold mb-6">
+          <motion.h2 
+            className="text-4xl font-bold mb-6"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
             Prêt à transformer votre présence digitale ?
-          </h2>
-          <p className="text-xl mb-8 text-white/90 max-w-2xl mx-auto">
+          </motion.h2>
+          <motion.p 
+            className="text-xl mb-8 text-white/90 max-w-2xl mx-auto"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+          >
             Contactez-nous dès aujourd'hui pour un devis gratuit et personnalisé
-          </p>
-          <button 
+          </motion.p>
+          <motion.button 
             onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
             className="bg-[#28A745] hover:bg-[#218838] text-white px-10 py-4 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl inline-flex items-center gap-2"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.4, duration: 0.6 }}
+            whileHover={{ scale: 1.05, boxShadow: '0 25px 50px rgba(40, 167, 69, 0.5)' }}
+            whileTap={{ scale: 0.95 }}
           >
             Obtenir un devis gratuit
             <ArrowRight className="w-5 h-5" />
-          </button>
+          </motion.button>
         </div>
       </section>
     </div>

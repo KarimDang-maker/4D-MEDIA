@@ -284,8 +284,33 @@ export function BlogPage() {
           )}
         </div>
 
+        {/* Services CTA */}
+        <div className="mt-16 bg-white rounded-3xl p-12 text-center shadow-lg">
+          <h3 className="text-3xl font-bold text-[#333333] mb-4">
+            Besoin d'accompagnement pour votre projet digital ?
+          </h3>
+          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+            Notre équipe d'experts est là pour vous conseiller et vous accompagner dans tous vos besoins digitaux
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <button 
+              onClick={() => document.querySelector('#services')?.scrollIntoView({ behavior: 'smooth' })}
+              className="bg-[#1E90FF] hover:bg-[#1877F2] text-white px-8 py-3 rounded-lg transition-colors duration-200 inline-flex items-center justify-center gap-2"
+            >
+              Voir nos services
+              <ArrowRight className="w-5 h-5" />
+            </button>
+            <button 
+              onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
+              className="bg-[#28A745] hover:bg-[#218838] text-white px-8 py-3 rounded-lg transition-colors duration-200"
+            >
+              Demander un devis gratuit
+            </button>
+          </div>
+        </div>
+
         {/* Newsletter CTA */}
-        <div className="mt-16 bg-gradient-to-br from-[#1E90FF] to-[#1877F2] rounded-3xl p-12 text-white text-center">
+        <div className="mt-8 bg-gradient-to-br from-[#1E90FF] to-[#1877F2] rounded-3xl p-12 text-white text-center">
           <h3 className="text-3xl font-bold mb-4">
             Restez informé de nos dernières actualités
           </h3>

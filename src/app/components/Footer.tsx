@@ -14,8 +14,8 @@ export function Footer() {
     { label: "Accueil", href: "#accueil" },
     { label: "À propos", href: "#apropos" },
     { label: "Services", href: "#services" },
+    { label: "Réalisations", href: "#realisations" },
     { label: "Blog", href: "#blog" },
-    { label: "FAQ", href: "#faq" },
     { label: "Contact", href: "#contact" }
   ];
 
@@ -38,12 +38,16 @@ export function Footer() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Company Info */}
           <div>
-            <div className="flex items-center gap-2 mb-6">
-              <div className="w-10 h-10 bg-gradient-to-br from-[#1E90FF] to-[#DC3545] rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">A</span>
+              <div className="flex items-center gap-4 mb-6"> {/* espacement augmenté */}
+                <img
+                  src="/src/app/images/logo.png"  // chemin vers ton logo
+                  alt="Logo Agence"
+                  className="w-16 h-16 object-contain" // logo agrandi
+                />
+                <span className="text-3xl font-bold">
+                  Agence
+                </span>
               </div>
-              <span className="text-2xl font-bold">Agence</span>
-            </div>
             <p className="text-gray-300 mb-6">
               Votre partenaire digital de confiance pour transformer vos idées en succès.
             </p>
